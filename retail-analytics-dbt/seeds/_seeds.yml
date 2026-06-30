@@ -1,0 +1,12 @@
+version: 2
+seeds:
+  - name: raw_orders
+    description: "Raw order headers (simulated source extract)."
+  - name: raw_order_items
+    description: "Raw order line items, including intentionally dirty rows for the pipeline to quarantine."
+  - name: raw_products
+    description: "Raw product master; unit price stored in integer cents."
+  - name: raw_stores
+    description: "Raw store master."
+  - name: raw_customers
+    description: "Raw customer master."

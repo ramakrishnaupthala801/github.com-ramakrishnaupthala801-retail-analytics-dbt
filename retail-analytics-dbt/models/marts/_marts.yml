@@ -1,0 +1,35 @@
+version: 2
+models:
+  - name: fct_sales
+    description: >
+      Gold-layer sales fact, one row per order line item with revenue.
+      Incremental: only new/updated orders are processed on each run.
+    columns:
+      - name: order_item_id
+        data_tests: [unique, not_null]
+      - name: order_id
+        data_tests: [not_null]
+      - name: net_revenue
+        data_tests: [not_null]
+
+  - name: dim_products
+    description: "Product dimension (Gold)."
+    columns:
+      - name: product_id
+        data_tests: [unique, not_null]
+
+  - name: dim_stores
+    columns:
+      - name: store_id
+        data_tests: [unique, not_null]
+
+  - name: dim_customers
+    columns:
+      - name: customer_id
+        data_tests: [unique, not_null]
+
+  - name: agg_daily_store_sales
+    description: "Curated, analytics-ready daily sales by store — the table BI tools consume."
+    columns:
+      - name: sales_day
+        data_tests: [not_null]

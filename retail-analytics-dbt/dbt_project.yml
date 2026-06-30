@@ -1,0 +1,38 @@
+name: 'retail_analytics'
+version: '1.0.0'
+config-version: 2
+
+profile: 'retail_analytics'
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+# Layered architecture mirroring a medallion design:
+#   staging  -> light, 1:1 cleanup of raw sources   (Bronze -> Silver)
+#   intermediate -> business logic, joins, reshaping (Silver)
+#   marts    -> conformed facts & dimensions          (Gold)
+models:
+  retail_analytics:
+    staging:
+      +materialized: view
+      +schema: staging
+    intermediate:
+      +materialized: ephemeral
+    marts:
+      +materialized: table
+      +schema: marts
+
+seeds:
+  retail_analytics:
+    +schema: raw
+    raw_products:
+      +column_types:
+        unit_price_cents: integer

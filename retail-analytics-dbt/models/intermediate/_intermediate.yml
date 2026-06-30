@@ -1,0 +1,9 @@
+version: 2
+models:
+  - name: int_order_items_enriched
+    description: "Line items joined to product pricing with discounts applied. Ephemeral — exists only as a CTE in downstream models."
+    columns:
+      - name: order_item_id
+        data_tests: [unique, not_null]
+      - name: net_revenue
+        description: "quantity * unit_price * (1 - discount_pct/100)."

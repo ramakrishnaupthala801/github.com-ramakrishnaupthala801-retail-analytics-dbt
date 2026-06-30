@@ -1,0 +1,21 @@
+store_id,store_name,region,opened_date
+1,Store 01,Southeast,2015-04-13
+2,Store 02,Midwest,2017-09-30
+3,Store 03,Northeast,2016-07-25
+4,Store 04,Southeast,2021-02-11
+5,Store 05,Southeast,2021-08-15
+6,Store 06,West,2015-05-11
+7,Store 07,Southeast,2016-01-19
+8,Store 08,Northeast,2017-08-10
+9,Store 09,Southwest,2021-10-01
+10,Store 10,Southeast,2021-04-17
+11,Store 11,Northeast,2021-02-10
+12,Store 12,West,2017-06-21
+13,Store 13,West,2021-08-10
+14,Store 14,Midwest,2015-01-27
+15,Store 15,Northeast,2019-09-28
+16,Store 16,Midwest,2018-02-12
+17,Store 17,Northeast,2017-05-31
+18,Store 18,Midwest,2016-02-23
+19,Store 19,Southeast,2019-04-06
+20,Store 20,Southeast,2019-01-10
