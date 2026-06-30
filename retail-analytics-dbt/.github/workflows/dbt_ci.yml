@@ -18,4 +18,4 @@ jobs:
       - name: dbt deps
         run: dbt deps --target duckdb
       - name: Build + test the whole project
-        run: dbt build --target duckdb
+        run: dbt build --target duckdb   
